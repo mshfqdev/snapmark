@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapMark — Offline Photo Watermarking Ledger</title>
+  <meta name="description" content="Download SnapMark.apk for Android. Fast, 100% offline photo watermarking with customizable text, tiled or single placement, orientation, size, opacity, colour, and saved defaults.">
+  <meta property="og:title" content="SnapMark — Offline Photo Watermark App">
+  <meta property="og:description" content="Private, zero-internet Android APK (654 KB) for instant photo watermarking. Save your defaults once, then add or snap photos for automatic output.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/sample-photo.jpg">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="paper-sheet">
+    <!-- Decorative classic ledger vertical margin line -->
+    <div class="ledger-margin-rule" aria-hidden="true"></div>
+
+    <!-- Running Ledger Header -->
+    <header class="folio-header">
+      <div class="folio-brand">
+        <img src="./assets/icon.png" alt="SnapMark icon" class="folio-icon" width="36" height="36">
+        <div>
+          <span class="folio-title">SnapMark</span>
+          <span class="folio-code">FOLIO NO. 01 · ANDROID RELEASE</span>
+        </div>
+      </div>
+
+      <nav class="folio-nav" aria-label="Primary links">
+        <a href="#features">Index</a>
+        <a href="#specs">Specs</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/mshfqdev/snapmark" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Ledger Entry -->
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="meta-strip">
+            <span class="entry-ref">ENTRY <span id="releaseTagTop">v1.0.0</span></span>
+            <span class="meta-sep">·</span>
+            <span id="releaseDateTop">29 Dec 2026</span>
+            <span class="meta-sep">·</span>
+            <span class="stamp-inline" id="liveBadge">VERIFIED APK</span>
+          </div>
+
+          <h1 class="display-heading">
+            Stamp your photos.<br>
+            <em>Nothing leaves your device.</em>
+          </h1>
+
+          <p class="hero-lead">
+            A direct, offline photo watermarking utility for Android. Set your preferred watermark defaults once, then add from your gallery or snap a photo to get full-resolution watermarked output saved straight to <code>Pictures/SnapMark</code>.
+          </p>
+
+          <div class="action-row">
+            <a id="downloadApkBtn" class="btn-ledger-primary" href="https://github.com/mshfqdev/snapmark/releases/download/v1.0.0/SnapMark.apk">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span id="downloadBtnLabel">Download SnapMark.apk</span>
+            </a>
+
+            <a class="btn-ledger-secondary" href="./app/">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              <span>Open Web Version</span>
+            </a>
+          </div>
+
+          <div class="hero-footnote">
+            <span><strong id="apkSizeInline">654 KB</strong> · Android 7.0 – 15</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span>No internet permission</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <a id="releasePageLink" href="https://github.com/mshfqdev/snapmark/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release notes</a>
+          </div>
+        </div>
+
+        <!-- Archival Specimen Plate -->
+        <figure class="specimen-plate">
+          <div class="tape-strip" aria-hidden="true"></div>
+          <div class="plate-frame" id="specimenFrame">
+            <img src="./assets/sample-photo.jpg" alt="Sunlit cafe photograph demonstrating default SnapMark tiled watermark" class="plate-img">
+            <div class="plate-watermark" id="specimenOverlay" aria-hidden="true">
+              <div class="wm-grid">
+                <span>© SnapMark</span><span>© SnapMark</span><span>© SnapMark</span>
+                <span>© SnapMark</span><span>© SnapMark</span><span>© SnapMark</span>
+                <span>© SnapMark</span><span>© SnapMark</span><span>© SnapMark</span>
+                <span>© SnapMark</span><span>© SnapMark</span><span>© SnapMark</span>
+              </div>
+            </div>
+            <div class="rubber-stamp" aria-hidden="true">
+              <span>OFFLINE</span>
+              <strong>v1.0.0</strong>
+            </div>
+          </div>
+          <figcaption class="plate-caption">
+            <span><strong>FIG. 01</strong> — Default tiled specimen (−35°, 150%, 25% opacity)</span>
+            <button type="button" id="toggleSpecimenBtn" class="caption-toggle" aria-pressed="true">Hide mark</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <hr class="ledger-rule-double">
+
+      <!-- Quick Summary Strip (Tabular Ledger Figures) -->
+      <section class="summary-strip" aria-label="Release summary">
+        <div class="summary-cell">
+          <span class="cell-label">LATEST VERSION</span>
+          <span class="cell-value" id="statVersion">v1.0.0</span>
+        </div>
+        <div class="summary-cell">
+          <span class="cell-label">FILE SIZE</span>
+          <span class="cell-value" id="statSize">654 KB</span>
+        </div>
+        <div class="summary-cell">
+          <span class="cell-label">NETWORK ACCESS</span>
+          <span class="cell-value stat-green">NONE</span>
+        </div>
+        <div class="summary-cell">
+          <span class="cell-label">COMPATIBILITY</span>
+          <span class="cell-value">API 24–35</span>
+        </div>
+      </section>
+
+      <!-- Section 01: Feature Index Ledger -->
+      <section id="features" class="ledger-section">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <div>
+            <h2>Capabilities Ledger</h2>
+            <p class="section-sub">Everything built into the utility — nothing extraneous.</p>
+          </div>
+        </div>
+
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-ref">ITEM</th>
+              <th scope="col" class="col-name">FEATURE</th>
+              <th scope="col">BEHAVIOUR &amp; NOTES</th>
+              <th scope="col" class="col-status">STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono col-ref">A-01</td>
+              <td class="row-title">Direct Camera &amp; Gallery</td>
+              <td>Tap <strong>Snap Photo</strong> to launch your phone’s native camera, or <strong>Add Photos</strong> to select single or multiple gallery images.</td>
+              <td class="col-status"><span class="tick">INCLUDED</span></td>
+            </tr>
+            <tr>
+              <td class="mono col-ref">A-02</td>
+              <td class="row-title">Watermark Text &amp; Tokens</td>
+              <td>Multi-line text input with one-tap dynamic tokens: <code>©</code>, <code>{DATE}</code>, <code>{YEAR}</code>, and <code>{TIME}</code>.</td>
+              <td class="col-status"><span class="tick">INCLUDED</span></td>
+            </tr>
+            <tr>
+              <td class="mono col-ref">A-03</td>
+              <td class="row-title">Tiled &amp; Single Placement</td>
+              <td>Switch between repeating <strong>Tiled</strong> pattern (with spacing slider) or <strong>Single</strong> 3×3 corner/center anchor grid with safe margins.</td>
+              <td class="col-status"><span class="tick">INCLUDED</span></td>
+            </tr>
+            <tr>
+              <td class="mono col-ref">A-04</td>
+              <td class="row-title">Orientation Presets</td>
+              <td>Clean symbol-only quick angles (horizontal, diagonal up/down, vertical) plus a full −180° to +180° slider.</td>
+              <td class="col-status"><span class="tick">INCLUDED</span></td>
+            </tr>
+            <tr>
+              <td class="mono col-ref">A-05</td>
+              <td class="row-title">Size, Opacity &amp; Colour</td>
+              <td>Proportional scaling (15%–200%), opacity (5%–100%), curated swatches plus custom picker, and static bold sans with adaptive shadow.</td>
+              <td class="col-status"><span class="tick">INCLUDED</span></td>
+            </tr>
+            <tr>
+              <td class="mono col-ref">A-06</td>
+              <td class="row-title">Saved Defaults &amp; Auto-Save</td>
+              <td>Store preferred defaults locally. Enable <strong>Auto-download on add / snap</strong> to write watermarked output immediately.</td>
+              <td class="col-status"><span class="tick">INCLUDED</span></td>
+            </tr>
+            <tr>
+              <td class="mono col-ref">A-07</td>
+              <td class="row-title">Gallery Export &amp; Share</td>
+              <td>Writes full-resolution images to <code>Pictures/SnapMark</code>, batch <code>.zip</code> archives to <code>Download/SnapMark</code>, or opens Android Share.</td>
+              <td class="col-status"><span class="tick">INCLUDED</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Two-Column Ruled Sheets: Default Settings + Release Specs -->
+      <div class="two-col-sheets">
+        <!-- Section 02: Default Preset Record -->
+        <section class="ledger-section">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <div>
+              <h2>Factory Defaults</h2>
+              <p class="section-sub">Pre-configured out of the box.</p>
+            </div>
+          </div>
+
+          <dl class="spec-ledger">
+            <div class="spec-row">
+              <dt>Placement</dt>
+              <dd class="mono">Tiled · 2.0× spacing</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Orientation</dt>
+              <dd class="mono">−35° diagonal</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Scale / Opacity</dt>
+              <dd class="mono">150% / 25%</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Colour</dt>
+              <dd class="mono">White (#FFFFFF)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Typography</dt>
+              <dd class="mono">Bold Sans + Shadow</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Auto-download</dt>
+              <dd class="mono">Off (configurable)</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Section 03: Technical Release Specification -->
+        <section id="specs" class="ledger-section">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <div>
+              <h2>Release Specification</h2>
+              <p class="section-sub" id="specsSubtitle">Synced with GitHub Releases.</p>
+            </div>
+          </div>
+
+          <dl class="spec-ledger">
+            <div class="spec-row">
+              <dt>Package ID</dt>
+              <dd class="mono">com.snapmark.app</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Tag / Version</dt>
+              <dd class="mono" id="specVersion">v1.0.0</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Published</dt>
+              <dd class="mono" id="specDate">2026-12-29</dd>
+            </div>
+            <div class="spec-row">
+              <dt>APK Size</dt>
+              <dd class="mono" id="specSize">668,814 bytes</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Android SDK</dt>
+              <dd class="mono">min 24 (7.0) · target 35 (15)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Signing</dt>
+              <dd class="mono">APK Signature v2 &amp; v3</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Permissions</dt>
+              <dd class="mono">CAMERA · Storage ≤ API 28</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <!-- Checksum Verification Strip -->
+      <div class="checksum-box">
+        <div class="checksum-head">
+          <span class="checksum-label">SHA-256 INTEGRITY CHECKSUM</span>
+          <button type="button" id="copyHashBtn" class="hash-copy-btn">Copy hash</button>
+        </div>
+        <code id="apkSha256" class="checksum-value">b52e9830245d1c8b45e8f2ee479adf1336386e3f37034ddab9d7d5f6eb53920d</code>
+      </div>
+
+      <!-- Section 04: Installation Checklist -->
+      <section id="install" class="ledger-section">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <div>
+            <h2>Installation Checklist</h2>
+            <p class="section-sub">Three steps to install on any Android 7.0+ handset.</p>
+          </div>
+        </div>
+
+        <ol class="install-steps">
+          <li>
+            <span class="step-index">01</span>
+            <div>
+              <strong>Download the APK</strong>
+              <p>Tap <a id="installDownloadLink" href="https://github.com/mshfqdev/snapmark/releases/download/v1.0.0/SnapMark.apk">SnapMark.apk</a> from the latest GitHub release directly on your phone.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-index">02</span>
+            <div>
+              <strong>Allow sideload install</strong>
+              <p>Open the downloaded file from Notifications or Files. If Android asks, allow installs from your browser or file manager once.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-index">03</span>
+            <div>
+              <strong>Launch &amp; set your mark</strong>
+              <p>Open SnapMark, edit your watermark text, tap <em>Save as Default Settings</em>, and start snapping or adding photos offline.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Section 05: Release Notes -->
+      <section class="ledger-section">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <div>
+            <h2>Release Notes</h2>
+            <p class="section-sub">Latest entry from the repository changelog.</p>
+          </div>
+        </div>
+
+        <div class="notes-sheet">
+          <div class="notes-meta">
+            <span class="mono" id="notesTag">v1.0.0</span>
+            <a id="notesAllLink" href="https://github.com/mshfqdev/snapmark/releases" target="_blank" rel="noopener noreferrer">View all releases →</a>
+          </div>
+          <div id="releaseNotesBody" class="notes-body">
+            <p>First release of SnapMark for Android — 100% offline, zero <code>INTERNET</code> permission, saves straight to <code>Pictures/SnapMark</code> with native camera capture and Share sheet support.</p>
+            <ul>
+              <li>Placement defaults to Tiled (2.0× spacing) with Single 3×3 anchor option</li>
+              <li>Orientation set to −35° with symbol-only quick preset buttons</li>
+              <li>Size 150%, Opacity 25%, White colour, static bold sans with shadow</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Ledger Footer -->
+    <footer class="folio-footer">
+      <div class="footer-left">
+        <strong>SnapMark</strong> · Open source repository at
+        <a href="https://github.com/mshfqdev/snapmark" target="_blank" rel="noopener noreferrer">github.com/mshfqdev/snapmark</a>
+      </div>
+      <div class="footer-right mono">
+        <span id="footerStamp">AUTO-FILLED FROM GITHUB RELEASES</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
