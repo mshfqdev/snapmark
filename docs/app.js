@@ -15,10 +15,6 @@
     apkSizeInline: document.getElementById('apkSizeInline'),
     statVersion: document.getElementById('statVersion'),
     statSize: document.getElementById('statSize'),
-    specVersion: document.getElementById('specVersion'),
-    specDate: document.getElementById('specDate'),
-    specSize: document.getElementById('specSize'),
-    specsSubtitle: document.getElementById('specsSubtitle'),
     apkSha256: document.getElementById('apkSha256'),
     copyHashBtn: document.getElementById('copyHashBtn'),
     notesTag: document.getElementById('notesTag'),
@@ -41,12 +37,6 @@
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '29 Dec 2026';
     return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  }
-
-  function formatIsoDate(iso) {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '2026-12-29';
-    return d.toISOString().slice(0, 10);
   }
 
   function escapeHtml(text) {
@@ -143,45 +133,43 @@
 
       if (release.tag_name) {
         const tag = release.tag_name;
-        el.releaseTagTop.textContent = tag;
-        el.statVersion.textContent = tag;
-        el.specVersion.textContent = tag;
-        el.notesTag.textContent = tag;
+        if (el.releaseTagTop) el.releaseTagTop.textContent = tag;
+        if (el.statVersion) el.statVersion.textContent = tag;
+        if (el.notesTag) el.notesTag.textContent = tag;
         if (el.rubberStampVer) el.rubberStampVer.textContent = tag;
       }
 
-      if (release.published_at) {
+      if (release.published_at && el.releaseDateTop) {
         el.releaseDateTop.textContent = formatLongDate(release.published_at);
-        el.specDate.textContent = formatIsoDate(release.published_at);
       }
 
-      if (release.html_url) {
+      if (release.html_url && el.releasePageLink) {
         el.releasePageLink.href = release.html_url;
       }
 
       if (apkAsset) {
-        el.downloadApkBtn.href = apkAsset.browser_download_url;
-        el.installDownloadLink.href = apkAsset.browser_download_url;
-        el.installDownloadLink.textContent = apkAsset.name;
-        el.downloadBtnLabel.textContent = `Download ${apkAsset.name}`;
+        if (el.downloadApkBtn) el.downloadApkBtn.href = apkAsset.browser_download_url;
+        if (el.installDownloadLink) {
+          el.installDownloadLink.href = apkAsset.browser_download_url;
+          el.installDownloadLink.textContent = apkAsset.name;
+        }
+        if (el.downloadBtnLabel) el.downloadBtnLabel.textContent = `Download ${apkAsset.name}`;
 
         const humanSize = formatKB(apkAsset.size);
-        el.statSize.textContent = humanSize;
-        el.apkSizeInline.textContent = humanSize;
-        el.specSize.textContent = `${Number(apkAsset.size).toLocaleString('en-US')} bytes`;
+        if (el.statSize) el.statSize.textContent = humanSize;
+        if (el.apkSizeInline) el.apkSizeInline.textContent = humanSize;
 
-        if (typeof apkAsset.digest === 'string' && apkAsset.digest.startsWith('sha256:')) {
+        if (el.apkSha256 && typeof apkAsset.digest === 'string' && apkAsset.digest.startsWith('sha256:')) {
           el.apkSha256.textContent = apkAsset.digest.slice('sha256:'.length);
         }
       }
 
-      if (release.body) {
+      if (release.body && el.releaseNotesBody) {
         renderMarkdownNotes(release.body);
       }
 
-      el.specsSubtitle.textContent = 'Live data synced from GitHub Releases.';
-      el.footerStamp.textContent = `SYNCED LIVE · ${release.tag_name || 'LATEST'}`;
-      el.liveBadge.textContent = 'LIVE RELEASE';
+      if (el.footerStamp) el.footerStamp.textContent = `SYNCED LIVE · ${release.tag_name || 'LATEST'}`;
+      if (el.liveBadge) el.liveBadge.textContent = 'LIVE RELEASE';
     } catch {
       // Keep pre-filled verified fallback data silently
     }

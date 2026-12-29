@@ -646,7 +646,7 @@ code {
 
 /* SHA-256 Checksum Strip */
 .checksum-box {
-  margin: -12px 0 36px;
+  margin: 0 0 36px;
   padding: 12px 14px;
   border: 1px dashed var(--rule-strong);
   background: var(--paper-tint);
@@ -693,6 +693,19 @@ code {
   background: none;
   border: none;
   padding: 0;
+  color: var(--ink);
+}
+
+.web-alt-note {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--stamp-amber);
+  background: var(--stamp-amber-soft);
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.web-alt-note strong {
   color: var(--ink);
 }
 
