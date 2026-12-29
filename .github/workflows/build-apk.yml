@@ -23,12 +23,15 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK (API 35)
-        uses: android-actions/setup-android@v3
-
-      - name: Install platform and build-tools 35
+      - name: Ensure Android SDK platform and build-tools 35
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "${GITHUB_ENV}"
+          if [[ ! -f "${SDK_ROOT}/platforms/android-35/android.jar" || ! -x "${SDK_ROOT}/build-tools/35.0.0/aapt2" ]]; then
+            SDKMANAGER="$(find "${SDK_ROOT}/cmdline-tools" -name sdkmanager -type f | sort -V | tail -n 1)"
+            yes | "${SDKMANAGER}" --licenses >/dev/null || true
+            "${SDKMANAGER}" "platforms;android-35" "build-tools;35.0.0"
+          fi
 
       - name: Build & sign SnapMark.apk
         run: |
@@ -46,5 +49,6 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: "SnapMark ${{ github.ref_name }}"
           files: build/SnapMark.apk
           generate_release_notes: true
