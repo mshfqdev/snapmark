@@ -1,0 +1,14 @@
+{
+  "name": "snapmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fast, private photo watermarking web app with customizable text, size, orientation, opacity, fonts, colors, camera capture, and saved default settings.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/zip.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapMark — Instant Photo Watermark</title>
+  <meta name="description" content="Add customizable text watermarks to one or multiple photos instantly. Save your default style once, then add or snap photos for automatic watermarked output.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181816'/%3E%3Crect x='7' y='9' width='18' height='14' rx='2.5' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M11 19l4-4 3 3 2.5-2.5L22 19' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='8' y1='25' x2='24' y2='7' stroke='%23d97706' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Hidden file inputs for upload & native mobile camera capture -->
+  <input id="fileInput" type="file" accept="image/*" multiple hidden aria-label="Add photos">
+  <input id="cameraFallbackInput" type="file" accept="image/*" capture="environment" hidden aria-label="Snap photo with device camera">
+
+  <!-- Drag & drop global overlay -->
+  <div id="dropOverlay" class="drop-overlay" hidden aria-hidden="true">
+    <div class="drop-overlay-inner">
+      <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <p class="drop-overlay-title">Drop photos to watermark</p>
+      <p class="drop-overlay-sub">Your saved watermark style will be applied automatically</p>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+            <circle cx="9" cy="10.5" r="1.5"/>
+            <path d="M21 15.5l-4.5-4.5-5 5L8 12.5 3 17"/>
+            <line x1="5" y1="21" x2="19" y2="3" stroke="#D97706" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SnapMark</h1>
+          <span class="brand-privacy">Private · processed on device</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="headerAddBtn" type="button" class="btn btn-secondary">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          <span>Add Photos</span>
+        </button>
+        <button id="headerSnapBtn" type="button" class="btn btn-primary">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span>Snap Photo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left: Preview Stage & Batch Strip -->
+    <section class="stage-column" aria-label="Photo preview and download">
+      <div id="stageSurface" class="stage-surface" tabindex="0" aria-label="Watermarked photo preview stage. Drag and drop photos here.">
+        <canvas id="previewCanvas" class="preview-canvas"></canvas>
+
+        <!-- Sample Indicator Pill -->
+        <div id="sampleBadge" class="stage-pill" hidden>
+          <span>Sample preview</span>
+          <button id="sampleUploadLink" type="button" class="stage-pill-btn">Add your photo</button>
+        </div>
+
+        <!-- Comparing Original Indicator -->
+        <div id="compareBadge" class="stage-pill stage-pill-compare" hidden>
+          Original (no watermark)
+        </div>
+
+        <!-- Empty State (shown if user clears everything) -->
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <h2>Drop photos or snap one now</h2>
+          <p>Your saved watermark style applies automatically the moment a photo is added.</p>
+          <div class="empty-actions">
+            <button id="emptyAddBtn" type="button" class="btn btn-secondary">Choose Photos</button>
+            <button id="emptySnapBtn" type="button" class="btn btn-primary">Snap Photo</button>
+            <button id="emptySampleBtn" type="button" class="btn btn-ghost">Try sample photo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Output Toolbar -->
+      <div id="stageToolbar" class="stage-toolbar">
+        <div class="photo-meta">
+          <span id="photoName" class="photo-name">sample-cafe.jpg</span>
+          <span id="photoDims" class="photo-dims">1200 × 800 px</span>
+        </div>
+
+        <div class="output-actions">
+          <button id="compareBtn" type="button" class="btn btn-icon-label" title="Hold to view original photo (or hold Space)">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span class="hide-xs">Compare</span>
+          </button>
+
+          <button id="copyBtn" type="button" class="btn btn-icon-label" title="Copy watermarked image to clipboard">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span class="hide-xs">Copy</span>
+          </button>
+
+          <button id="downloadCurrentBtn" type="button" class="btn btn-dark">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download</span>
+          </button>
+
+          <button id="downloadAllBtn" type="button" class="btn btn-accent" hidden>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 8v13H3V8"/>
+              <path d="M1 3h22v5H1z"/>
+              <path d="M10 12h4"/>
+            </svg>
+            <span id="downloadAllLabel">Download All (.zip)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Batch Queue Strip -->
+      <div id="batchSection" class="batch-section" hidden>
+        <div class="batch-header">
+          <div class="batch-title">
+            <span id="batchCountText">2 photos ready</span>
+            <span class="batch-hint">All use current watermark settings</span>
+          </div>
+          <button id="clearAllBtn" type="button" class="link-btn link-btn-danger">Clear all</button>
+        </div>
+        <div id="batchStrip" class="batch-strip" role="listbox" aria-label="Loaded photos"></div>
+      </div>
+    </section>
+
+    <!-- Right: Customization & Defaults Panel -->
+    <aside class="controls-column" aria-label="Watermark settings">
+      <div class="controls-scroll">
+        <!-- 1. Text -->
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="watermarkText" class="control-label">Watermark Text</label>
+            <span class="control-hint">Supports multiple lines</span>
+          </div>
+          <textarea id="watermarkText" class="text-input" rows="2" placeholder="© Your Name" spellcheck="false"></textarea>
+          <div class="chip-row" aria-label="Quick insert tokens">
+            <button type="button" class="chip" data-insert="© ">+ ©</button>
+            <button type="button" class="chip" data-insert="{DATE}">+ Date</button>
+            <button type="button" class="chip" data-insert="{YEAR}">+ Year</button>
+            <button type="button" class="chip" data-insert="{TIME}">+ Time</button>
+          </div>
+          <p id="tokenHint" class="micro-note" hidden>Dynamic tokens update automatically when you add or snap photos.</p>
+        </div>
+
+        <!-- 2. Layout & Position -->
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Placement</span>
+            <div class="segmented" role="group" aria-label="Watermark layout">
+              <button type="button" id="layoutSingleBtn" class="seg-btn" data-layout="single" aria-pressed="false">Single</button>
+              <button type="button" id="layoutTiledBtn" class="seg-btn active" data-layout="tiled" aria-pressed="true">Tiled</button>
+            </div>
+          </div>
+
+          <div id="singlePositionWrap" class="position-row" hidden>
+            <div class="anchor-grid" role="group" aria-label="Watermark position anchor">
+              <button type="button" class="anchor-cell" data-pos="top-left" aria-label="Top left" aria-pressed="false"><span></span></button>
+              <button type="button" class="anchor-cell" data-pos="top-center" aria-label="Top center" aria-pressed="false"><span></span></button>
+              <button type="button" class="anchor-cell" data-pos="top-right" aria-label="Top right" aria-pressed="false"><span></span></button>
+              <button type="button" class="anchor-cell" data-pos="middle-left" aria-label="Middle left" aria-pressed="false"><span></span></button>
+              <button type="button" class="anchor-cell" data-pos="center" aria-label="Center" aria-pressed="false"><span></span></button>
+              <button type="button" class="anchor-cell" data-pos="middle-right" aria-label="Middle right" aria-pressed="false"><span></span></button>
+              <button type="button" class="anchor-cell" data-pos="bottom-left" aria-label="Bottom left" aria-pressed="false"><span></span></button>
+              <button type="button" class="anchor-cell" data-pos="bottom-center" aria-label="Bottom center" aria-pressed="false"><span></span></button>
+              <button type="button" class="anchor-cell active" data-pos="bottom-right" aria-label="Bottom right" aria-pressed="true"><span></span></button>
+            </div>
+            <p class="position-caption">Tap any spot to position your mark safely inside the photo margin.</p>
+          </div>
+
+          <div id="tiledSpacingWrap" class="slider-block">
+            <div class="slider-header">
+              <label for="spacingRange" class="sub-label">Repeat spacing</label>
+              <span id="spacingValue" class="value-badge">2.0×</span>
+            </div>
+            <input id="spacingRange" type="range" class="range-input" min="1.0" max="4.5" step="0.1" value="2.0">
+          </div>
+        </div>
+
+        <!-- 3. Orientation -->
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="angleRange" class="control-label">Orientation</label>
+            <span id="angleValue" class="value-badge">-35°</span>
+          </div>
+          <div class="preset-grid-4" role="group" aria-label="Orientation presets">
+            <button type="button" class="orient-btn" data-angle="0" aria-pressed="false" aria-label="Horizontal (0°)" title="Horizontal (0°)">
+              <span class="orient-line" style="transform: rotate(0deg)" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="orient-btn active" data-angle="-35" aria-pressed="true" aria-label="Diagonal up (-35°)" title="Diagonal up (-35°)">
+              <span class="orient-line" style="transform: rotate(-35deg)" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="orient-btn" data-angle="35" aria-pressed="false" aria-label="Diagonal down (+35°)" title="Diagonal down (+35°)">
+              <span class="orient-line" style="transform: rotate(35deg)" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="orient-btn" data-angle="-90" aria-pressed="false" aria-label="Vertical (-90°)" title="Vertical (-90°)">
+              <span class="orient-line" style="transform: rotate(-90deg)" aria-hidden="true"></span>
+            </button>
+          </div>
+          <input id="angleRange" type="range" class="range-input" min="-180" max="180" step="1" value="-35" aria-label="Custom angle in degrees">
+        </div>
+
+        <!-- 4. Size & Opacity -->
+        <div class="control-group">
+          <div class="slider-block">
+            <div class="slider-header">
+              <label for="sizeRange" class="control-label">Size</label>
+              <span id="sizeValue" class="value-badge">150%</span>
+            </div>
+            <input id="sizeRange" type="range" class="range-input" min="15" max="200" step="1" value="150">
+          </div>
+
+          <div class="slider-block slider-spaced">
+            <div class="slider-header">
+              <label for="opacityRange" class="control-label">Opacity</label>
+              <span id="opacityValue" class="value-badge">25%</span>
+            </div>
+            <input id="opacityRange" type="range" class="range-input" min="5" max="100" step="1" value="25">
+          </div>
+        </div>
+
+        <!-- 5. Colour -->
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Colour</span>
+            <span id="colorLabel" class="value-badge">White</span>
+          </div>
+          <div id="colorRow" class="color-row" role="group" aria-label="Watermark colour options"></div>
+        </div>
+      </div>
+
+      <!-- Sticky Defaults Footer -->
+      <div class="defaults-footer">
+        <label class="toggle-row" for="autoDownloadToggle">
+          <span class="toggle-text">
+            <strong>Auto-download on add / snap</strong>
+            <small>Output saves immediately with your defaults</small>
+          </span>
+          <input id="autoDownloadToggle" type="checkbox" class="switch-input">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </label>
+
+        <div class="defaults-status-row">
+          <span id="defaultsStatus" class="defaults-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="defaultsStatusText">Standard default</span>
+          </span>
+          <div class="defaults-links">
+            <button id="resetDefaultBtn" type="button" class="link-btn" disabled>Revert</button>
+            <button id="factoryResetBtn" type="button" class="link-btn" hidden>Reset factory</button>
+          </div>
+        </div>
+
+        <button id="saveDefaultBtn" type="button" class="btn btn-save-default">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          <span id="saveDefaultLabel">Save as Default Settings</span>
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Live Camera Modal -->
+  <div id="cameraModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle" hidden>
+    <div class="camera-modal">
+      <div class="camera-header">
+        <div>
+          <h2 id="cameraModalTitle">Snap Photo</h2>
+          <p class="camera-sub">Watermark applies automatically after capture</p>
+        </div>
+        <button id="closeCameraBtn" type="button" class="icon-close-btn" aria-label="Close camera">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="camera-viewfinder">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <div id="shutterFlash" class="shutter-flash" aria-hidden="true"></div>
+        <div id="cameraErrorState" class="camera-error" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16.5 9.4l-9-5.19"/>
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3l1-1.5"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+          <p id="cameraErrorText">Camera access isn't available on this device or browser.</p>
+          <button id="cameraFallbackBtn" type="button" class="btn btn-primary">Open Device Camera / Photo Picker</button>
+        </div>
+      </div>
+
+      <div id="cameraControls" class="camera-controls">
+        <button id="flipCameraBtn" type="button" class="btn btn-camera-sec" title="Switch camera" aria-label="Switch front or rear camera">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4"/>
+            <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/>
+          </svg>
+        </button>
+        <button id="shutterBtn" type="button" class="shutter-btn" aria-label="Capture photo">
+          <span class="shutter-inner"></span>
+        </button>
+        <button id="cameraChooseFileBtn" type="button" class="btn btn-camera-sec" title="Upload from device" aria-label="Upload photo from device">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./zip.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
